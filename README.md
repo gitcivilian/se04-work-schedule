@@ -6,7 +6,7 @@
 - [SE-04 requirements, test evidence and recording plan](docs/se-04-evidence.md)
 - [Interview guide, architecture rationale and submission checklist](docs/interview-and-submission.md)
 - PDF copies: [technical handover](docs/SE-04-technical-handover.pdf) · [interview guide and evidence](docs/SE-04-interview-and-evidence.pdf)
-- Local recording: [3:21 automated walkthrough](docs/SE-04-demo.webm). It uses a future-date copy of the seed. Share the video separately with reviewer access; it is not included in the source ZIP.
+- [Download the 3:21 automated walkthrough](https://raw.githubusercontent.com/gitcivilian/se04-work-schedule/main/docs/SE-04-demo.webm). It uses a copy of the seed dated in the future at the time of recording.
 
 Verified with Node.js 22.12.0, npm 11.4.1, Docker Compose 5.7.0, PostgreSQL 16, NestJS 12.7.6, Prisma 6.19.0, TypeScript 5.9.3, Next.js 16.5.3 and React 19.3.1. Both npm lockfiles pin the dependency versions.
 

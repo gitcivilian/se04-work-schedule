@@ -89,14 +89,17 @@ The API subtracts non-cancelled bookings from effective shifts, then checks cand
 
 ## 6. Submission and recording checklist
 
-1. **Repository:** Provide a working Git repository URL with reviewer access. At preparation time no commit or remote was created. Review staged files carefully before publishing; never include `.env`, database dumps, installed dependencies or real credentials. The source ZIP is an offline copy, not a substitute for the requested Git link.
+1. **Repository:** Submit the [public GitHub repository](https://github.com/gitcivilian/se04-work-schedule). Never include `.env`, database dumps, installed dependencies or real credentials. The source ZIP is an offline copy, not a substitute for the requested Git link.
 2. **Documentation:** Include `README.md`, the Markdown handover, evidence and this guide. Keep the two generated PDFs as optional reader-friendly copies. The Markdown handover and repository files are the canonical copyable source.
-3. **Recording:** Review the [3:21 local automated walkthrough](SE-04-demo.webm), which has no captions or voice track. It uses January 15, 2027, a future date when recorded, so new bookings do not show Expired. Add your own narration or use the [timed plan](se-04-evidence.md#recording-plan-35-minutes) to record another take if preferred. Share it separately from the source ZIP and confirm the reviewer can play it.
+3. **Recording:** Share the [3:21 automated walkthrough](https://raw.githubusercontent.com/gitcivilian/se04-work-schedule/main/docs/SE-04-demo.webm), which has no captions or voice track. It uses January 15, 2027, a future date when recorded, so new bookings do not show Expired. Review the video before submitting it.
 4. **Final check:** Run `npm test` and `npm --prefix web run build`. Confirm both URLs load, the recording plays and the repository/video links work for a reviewer who is not logged in as you. Report actual incomplete items rather than implying they shipped.
 
 ### Submission message to customize
 
-> Subject: SE-04 submission — [Your name]  
-> Repository: [reviewer-accessible URL]  
-> 3–5 minute walkthrough: [reviewer-accessible video URL]  
+> Subject: SE-04 submission — [Your name]
+>
+> Repository: https://github.com/gitcivilian/se04-work-schedule
+>
+> 3–5 minute walkthrough: https://raw.githubusercontent.com/gitcivilian/se04-work-schedule/main/docs/SE-04-demo.webm
+>
 > Setup, sample credentials and test commands are in the README. The handover contains the ER diagram, API examples and architecture rationale; the evidence sheet maps acceptance criteria to test results. The latest test run passed 29/29. AI/tool assistance is disclosed in the evidence sheet.

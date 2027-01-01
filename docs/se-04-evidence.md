@@ -66,7 +66,7 @@ The standard reproducible seed uses **2026-01-15 UTC**. The recorded walkthrough
 
 **Recording:** [SE-04-demo.webm](SE-04-demo.webm) is a verified 3:21 local screen recording of the running app in a clean, isolated four-technician schema. It is automated, without captions or voice narration, and shows date and time entry using visible keystrokes. The new bookings do not appear Expired. It includes overlap and after-shift rejections, the successful boundary booking, cancellation and slot reuse, technician completion, and the resulting order statuses from a real two-request race checked in PostgreSQL. Wrong-skill rejection is covered separately by AC-03.
 
-**Submission items still open:** Share reviewer-accessible links for the Git repository and the video. No files have been committed or pushed, and the video has not been uploaded. Do not submit `.env` or real credentials.
+**Submission links:** [Public GitHub repository](https://github.com/gitcivilian/se04-work-schedule) · [Download the demo video](https://raw.githubusercontent.com/gitcivilian/se04-work-schedule/main/docs/SE-04-demo.webm).
 
 ## AI/tool assistance disclosure
 
