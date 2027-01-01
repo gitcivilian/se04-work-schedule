@@ -1,6 +1,6 @@
 # SE-04 submission evidence
 
-Use the [README](../README.md) for setup, dependency versions, seeded credentials and reset instructions. The [handover](work-schedule.md) includes the ER diagram, permission matrix, API examples and overlap/locking rationale. The [interview guide](interview-and-submission.md) explains the principles behind each layer and includes a final submission checklist.
+Use the [README](../README.md) for setup, dependency versions, seeded credentials and reset instructions. The [handover](work-schedule.md) includes the ER diagram, permission matrix, API examples and overlap/locking rationale.
 
 ## Requirements and verification
 

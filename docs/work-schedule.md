@@ -1,6 +1,6 @@
 # Work Schedule: Architecture and Source Code
 
-Technical handover for the scheduling assessment prototype. It includes setup and demo credentials, step-by-step tests for each role, a block-by-block explanation with the actual code beside it, and a separate appendix with complete, copyable files. Use the [interview guide](interview-and-submission.md) for architecture trade-offs, ACID, abstraction and rehearsal questions, and the [evidence sheet](se-04-evidence.md) for verification.
+Technical handover for the scheduling assessment prototype. It includes setup and demo credentials, step-by-step tests for each role, a block-by-block explanation with the actual code beside it, and a separate appendix with complete, copyable files. See the [evidence sheet](se-04-evidence.md) for verification.
 
 ## Contents
 

@@ -1,4 +1,4 @@
-"""Export SE-04 PDFs and an optional offline source archive.
+"""Export the SE-04 technical handover PDF and an optional offline source archive.
 
 Run from any directory with Python 3 and `markdown`, `beautifulsoup4`, `reportlab`.
 The Markdown and repository source remain canonical. This does not publish anything.
@@ -194,10 +194,12 @@ def archive(path):
     root_files = ['.env.example', '.gitignore', 'README.md', 'compose.yaml', 'package.json', 'package-lock.json', 'tsconfig.json']
     web_files = ['web/package.json', 'web/package-lock.json', 'web/next.config.js', 'web/styles.css',
                  'web/api.js', 'web/board-status.mjs', 'web/order-list.mjs']
-    sources = [ROOT / file for file in root_files + web_files]
+    doc_files = ['docs/work-schedule.md', 'docs/se-04-evidence.md',
+                 'docs/SE-04-technical-handover.pdf', 'docs/export_submission.py']
+    sources = [ROOT / file for file in root_files + web_files + doc_files]
     sources += [p for pattern in ('src/*.ts', 'test/*.cjs', 'test/*.mjs', 'prisma/*.prisma', 'prisma/*.cjs',
                                    'prisma/migrations/*/migration.sql', 'prisma/migrations/migration_lock.toml',
-                                   'web/pages/*.js', 'web/components/*.js', 'docs/*.md', 'docs/SE-04-*.pdf', 'docs/export_submission.py')
+                                    'web/pages/*.js', 'web/components/*.js')
                 for p in ROOT.glob(pattern)]
     with ZipFile(path, 'w', ZIP_DEFLATED) as bundle:
         for source in sorted(set(sources)):
@@ -215,6 +217,5 @@ if __name__ == '__main__':
     verify_source()
     configure_fonts()
     write_pdf('SE-04-technical-handover.pdf', 'Technical handover', ['work-schedule.md'])
-    write_pdf('SE-04-interview-and-evidence.pdf', 'Interview and evidence', ['interview-and-submission.md', 'se-04-evidence.md'])
     if args.archive:
         archive(args.archive)
