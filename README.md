@@ -10,28 +10,33 @@
 
 Verified with Node.js 22.12.0, npm 11.4.1, Docker Compose 5.7.0, PostgreSQL 16, NestJS 12.7.6, Prisma 6.19.0, TypeScript 5.9.3, Next.js 16.5.3 and React 19.3.1. Both npm lockfiles pin the dependency versions.
 
-## Database setup
+## Quick start (fresh install)
+
+With Docker running, open PowerShell in the repository root and start the database and API:
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up -d --wait db
 npm ci
 npm run db:setup
+npm run build
+npm start
 ```
 
-Run `db:setup` before starting the API. On Windows, a running API can lock Prisma's generated client files.
+In a second PowerShell terminal, also from the repository root, start the web app:
 
-For an existing database, stop the API, run `npx prisma migrate deploy` and `npx prisma generate`, then rebuild the API and web app. Use the same schema override when migrating a separate demo. No reset is needed. Technicians signed in before the roster update need to sign in again.
+```powershell
+cd web
+npm ci
+npm run dev
+```
 
-`npm run db:reset` drops and recreates the configured development database schema and reruns the seed.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and sign in as `dispatcher` with `demo1234`. The API runs on port `3001`.
 
-`npm run db:replace-demo` **deletes all existing demo records** (including added accounts, shifts, orders, and audit history) and repopulates them in one transaction. It is restricted to `127.0.0.1:5432/scheduler`, schema `public`.
+<details>
+<summary>Optional: clean demo alongside an existing database</summary>
 
-For the assessment recording, start from a clean demo seed: it contains exactly four technicians (Alex, Blair, Casey and Drew), as specified in SE-04 §5. The four-person roster is a demo fixture, not an application limit. The manager can still create technicians as required by §3.01.
-
-### Clean demo without resetting existing work
-
-If you already have local data, stop the running API and run this from the project root in a fresh PowerShell terminal after installing the dependencies and starting PostgreSQL. Use a new schema name for a fresh rehearsal; an existing schema keeps its edits.
+Skip this on a fresh install. If you already have data and want a separate clean demo, stop the API. With dependencies installed and PostgreSQL running, use a fresh PowerShell terminal in the repository root:
 
 ```powershell
 $env:DATABASE_URL = node --env-file=.env -p "const url = new URL(process.env.DATABASE_URL); url.searchParams.set('schema', 'se04_assessment'); url.href"
@@ -40,11 +45,19 @@ npm run build
 npm start
 ```
 
-Start the web app as usual in a separate terminal. This uses the assessment schema for the API without changing `.env` or the original database schema. To return to your original data, stop the assessment API and start it from a terminal without the override.
+Use a new schema name for each clean rehearsal. The web app starts the same way. To return to your original data, restart the API in a new terminal without the override.
+
+To upgrade an existing schema instead, stop the API, run `npx prisma migrate deploy` and `npx prisma generate`, then rebuild and restart it. No reset is needed.
+
+**Warning:** `npm run db:reset` drops and recreates the configured schema. `npm run db:replace-demo` deletes and reseeds records in the local `public` demo schema. Neither is needed for setup; don't run them on data you want to keep.
+
+</details>
 
 ## Seed data
 
 The default schedule is **Monday–Saturday, 09:00–17:00 UTC**, with Sunday off. Managers can set custom hours or a day off for a technician on a specific date. The examples below are on **2026-01-15**. Each technician has a different skill; Alex (`tech-1`) is the electrical technician.
+
+A clean seed starts with four technicians: Alex, Blair, Casey and Drew. Managers can add more.
 
 | Work order ID | Slot to try | Expected result |
 | --- | --- | --- |
@@ -61,8 +74,7 @@ Seeded usernames: `dispatcher`, `manager`, `technician` (Alex), `blair`, `casey`
 
 ## API login
 
-With `JWT_SECRET` set in `.env`, run `npm run build` and `npm start`.
-Send `POST http://127.0.0.1:3001/auth/login` with JSON `{"username":"dispatcher","password":"demo1234"}`.
+With the API running, send `POST http://127.0.0.1:3001/auth/login` with JSON `{"username":"dispatcher","password":"demo1234"}`.
 Use the returned `accessToken` in the `Authorization: Bearer <accessToken>` header for protected requests.
 
 ## Scheduling API
@@ -99,15 +111,7 @@ Final verification: **29 tests passed**. To check the production frontend bundle
 
 ## UI
 
-Start the API as described above. In another terminal:
-
-```powershell
-cd web
-npm ci
-npm run dev
-```
-
-Open `http://127.0.0.1:3000` and use a seeded login. In **Manage technicians**, enter a name and select one or more skills to create an account. Give the technician the generated ID and password shown after saving; the password cannot be retrieved later. Select **Edit** on any roster row to change the name or skills, or toggle **Active**. Deactivation and removal of skills required by open jobs are blocked until those jobs are resolved. Deactivation revokes existing tokens; reactivation restores sign-in with the same credentials but does not revive those tokens. As a **technician**, start and complete your own part from **My jobs**. The selected date defaults to the seeded demo day. Enter all schedule times in UTC.
+In **Manage technicians**, enter a name and select one or more skills to create an account. Give the technician the generated ID and password shown after saving; the password cannot be retrieved later. Select **Edit** on any roster row to change the name or skills, or toggle **Active**. Deactivation and removal of skills required by open jobs are blocked until those jobs are resolved. Deactivation revokes existing tokens; reactivation restores sign-in with the same credentials but does not revive those tokens. As a **technician**, start and complete your own part from **My jobs**. The selected date defaults to the seeded demo day. Enter all schedule times in UTC.
 
 In **Manage technicians → Daily shifts**, select a technician and date, then save custom hours or check **Day off**. **Restore default** removes the override. The dispatcher’s picker shows each matching technician’s shift and existing bookings for the proposed start date.
 
