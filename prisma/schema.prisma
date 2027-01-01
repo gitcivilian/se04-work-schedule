@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  DISPATCHER
+  TECHNICIAN
+  MANAGER
+}
+
+enum Status {
+  PLANNED
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  REMOVED
+}
+
+model User {
+  username     String      @id
+  passwordHash String
+  role         Role
+  technicianId String?     @unique
+  technician    Technician? @relation(fields: [technicianId], references: [id])
+}
+
+model TechnicianIdCounter {
+  year       Int @id
+  lastNumber Int
+}
+
+model Technician {
+  id          String               @id @default(cuid())
+  publicId    String               @unique @default(dbgenerated())
+  name        String
+  active      Boolean              @default(true)
+  sessionVersion Int               @default(0)
+  skills      Skill[]
+  shifts      Shift[]
+  assignments ScheduleAssignment[]
+  user        User?
+}
+
+model Skill {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  technicians Technician[]
+  workOrders  WorkOrder[] @relation("RequiredSkills")
+}
+
+model Shift {
+  id           String     @id @default(cuid())
+  technicianId String
+  technician   Technician @relation(fields: [technicianId], references: [id])
+  date         DateTime   @db.Date
+  start        DateTime   @db.Timestamptz(3)
+  end          DateTime   @db.Timestamptz(3)
+  dayOff       Boolean    @default(false)
+
+  @@unique([technicianId, date])
+}
+
+model WorkOrder {
+  id              String              @id @default(cuid())
+  customerRef     String
+  summary         String
+  requiredSkills  Skill[]             @relation("RequiredSkills")
+  skillCounts     Json                @default("{}")
+  priority        Int
+  address         String
+  expectedMinutes Int
+  status          Status              @default(PLANNED)
+  version         Int                 @default(1)
+  createdAt       DateTime?           @default(now()) @db.Timestamptz(3)
+  assignments     ScheduleAssignment[]
+  events          ScheduleEvent[]
+}
+
+model ScheduleAssignment {
+  workOrderId   String
+  workOrder     WorkOrder  @relation(fields: [workOrderId], references: [id])
+  technicianId String
+  technician    Technician @relation(fields: [technicianId], references: [id])
+  plannedStart  DateTime   @db.Timestamptz(3)
+  plannedEnd    DateTime   @db.Timestamptz(3)
+  actualStart   DateTime?  @db.Timestamptz(3)
+  actualEnd     DateTime?  @db.Timestamptz(3)
+  actualMinutes Int?
+  notes         String?
+  incompleteReason String?
+
+  @@id([workOrderId, technicianId])
+  @@index([technicianId, plannedStart])
+}
+
+model ScheduleEvent {
+  id          String    @id @default(cuid())
+  workOrderId String
+  workOrder   WorkOrder @relation(fields: [workOrderId], references: [id])
+  action      String
+  oldValue    Json?
+  newValue    Json?
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+}
